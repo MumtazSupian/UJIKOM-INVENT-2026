@@ -13,7 +13,13 @@ return new class extends Migration
     {
         Schema::create('lendings', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('item_id')->nullable()->constrained('items')->nullOnDelete();
+            $table->string('name')->nullable();
+            $table->text('ket')->nullable();
+            $table->integer('total')->default(0);
+            $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
+            $table->timestamp('returned_at')->nullable();
         });
     }
 

@@ -15,4 +15,15 @@ class Item extends Model
     {
         return $this->belongsTo(Category::class);
     }
+
+     public function lendings()
+    {
+        return $this->hasMany(Lending::class);
+    }
+
+    public function getAvailableAttribute()
+    {
+        $available = (int) $this->total - (int) $this->repair - (int) $this->lending;
+        return $available < 0 ? 0 : $available;
+    }
 }

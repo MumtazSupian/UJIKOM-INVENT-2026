@@ -28,7 +28,7 @@
                 <tbody>
                     @foreach($categories as $category)
                     <tr style="border-bottom: 1px solid #f8fafc;">
-                        <td class="py-4 px-4 text-center">{{ $loop->iteration }}</td>
+                        <td class="py-4 px-4 text-center">{{ $loop->iteration }}.</td>
                         <td class="text-start py-4">{{ $category->name }}</td>
                         <td class="py-4 text-center">{{ $category->division_pj }}</td>
                         <td class="py-4 text-center">{{ $category->items_count }}</td>

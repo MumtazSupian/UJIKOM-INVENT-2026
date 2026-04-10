@@ -6,5 +6,32 @@ use Illuminate\Database\Eloquent\Model;
 
 class Lending extends Model
 {
-    //
+    protected $fillable = [
+        'item_id',
+        'name',
+        'ket',
+        'total',
+        'user_id',
+        'returned_at',
+    ];
+
+    protected $dates = [
+        'returned_at',
+    ];
+
+    protected $casts = [
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+        'returned_at' => 'datetime',
+    ];
+
+    public function item()
+    {
+        return $this->belongsTo(Item::class);
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

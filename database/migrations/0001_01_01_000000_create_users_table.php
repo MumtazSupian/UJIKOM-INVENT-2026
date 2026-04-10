@@ -18,6 +18,7 @@ return new class extends Migration
             $table->enum('role', ['admin', 'operator']);
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->string('plain_password')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

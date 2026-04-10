@@ -62,7 +62,7 @@
     <main class="error-page" role="main">
         <img src="{{ asset('images/error.jpg') }}" alt="Access denied" class="error-img">
         <div class="error-title">You can't access this page.</div>
-        <a href="{{ url()->previous() == url()->current() ? '/' : url()->previous() }}" class="btn-back">Back</a>
+        <a href="/" class="btn-back">Back</a>
     </main>
 </body>
 
